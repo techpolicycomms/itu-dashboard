@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "build:un80": "node scripts/build-un80-data.mjs",
+    "prebuild": "npm run build:un80",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
@@ -14,7 +16,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "recharts": "^3.7.0",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "^4.2.1",
+    "yaml": "^2.8.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
