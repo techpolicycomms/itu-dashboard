@@ -41,6 +41,26 @@ const KPI = ({ label, value, sub, color = "#009CD5" }) => (
   </div>
 );
 
+const formatUsd = (amount) => {
+  if (amount == null) return "$2.0B+";
+  if (amount >= 1e9) return `$${(amount / 1e9).toFixed(1)}B+`;
+  if (amount >= 1e6) return `$${(amount / 1e6).toFixed(0)}M+`;
+  return `$${amount.toLocaleString()}`;
+};
+
+const MATURITY_LABEL = {
+  advanced_concept: "Advanced concept",
+  concept: "Concept",
+};
+
+const tooltipStyle = {
+  background: "#1A2332",
+  border: "none",
+  borderRadius: 8,
+  color: "#E0E8F0",
+  fontSize: 12,
+};
+
 export default function Un80Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -55,27 +75,34 @@ export default function Un80Dashboard() {
       .catch((err) => setError(err.message));
   }, []);
 
-  const priorityMix = useMemo(() => {
+  const ictBaseline = useMemo(() => {
     if (!data?.baseline?.categories) return [];
-    const priority = data.baseline.categories.filter((c) => c.action_61_priority).length;
-    const other = data.baseline.categories.length - priority;
-    return [
-      { name: "Action 61 priority", value: priority },
-      { name: "Other categories", value: other },
-    ].filter((d) => d.value > 0);
+    return data.baseline.categories.map((cat) => ({
+      name: cat.label?.split(" ").slice(0, 2).join(" ") ?? cat.id,
+      fullLabel: cat.label,
+      priority: cat.action_61_priority ? 1 : 0,
+    }));
   }, [data]);
 
   const tapBars = useMemo(() => {
     if (!data?.tap?.portfolio) return [];
     return data.tap.portfolio.map((item) => ({
-      name: item.name?.slice(0, 28) ?? "Use case",
-      maturity: item.maturity === "advanced_concept" ? 3 : 2,
+      name: item.name?.slice(0, 22) ?? "Use case",
+      fullName: item.name,
+      maturityScore: item.maturity === "advanced_concept" ? 3 : 2,
+      maturityLabel: MATURITY_LABEL[item.maturity] ?? item.maturity,
     }));
   }, [data]);
 
-  const coverage = useMemo(() => {
-    const pct = data?.baseline?.meta?.expenditure_coverage_pct ?? 97;
-    return [{ name: "Covered", value: pct }, { name: "Gap", value: 100 - pct }];
+  const entityCoverage = useMemo(() => {
+    const pct =
+      data?.entities?.meta?.expenditure_coverage_pct ??
+      data?.baseline?.meta?.expenditure_coverage_pct ??
+      97;
+    return [
+      { name: "Covered", value: pct },
+      { name: "Gap", value: 100 - pct },
+    ];
   }, [data]);
 
   if (error) {
@@ -92,6 +119,9 @@ export default function Un80Dashboard() {
 
   const totals = data.baseline?.totals ?? {};
   const meta = data.baseline?.meta ?? {};
+  const entityCount =
+    data.entities?.meta?.count ?? meta.entities_participating ?? 28;
+  const annualSpend = formatUsd(totals.annual_ict_spend_usd_min);
 
   return (
     <div
@@ -132,9 +162,16 @@ export default function Un80Dashboard() {
       </div>
 
       <p style={{ fontSize: 12, color: "#8899AA", margin: "12px 0 20px" }}>
-        Source:{" "}
+        Upstream:{" "}
         <a href={data.upstream} style={{ color: "#009CD5" }}>
           UN80 WP15 Research Hub
+        </a>
+        {" · "}
+        <a
+          href="https://github.com/techpolicycomms/un80-wp15-research"
+          style={{ color: "#009CD5" }}
+        >
+          GitHub source
         </a>
         {" · "}
         Generated {new Date(data.generated_at).toLocaleString()}
@@ -148,8 +185,8 @@ export default function Un80Dashboard() {
           marginBottom: 24,
         }}
       >
-        <KPI label="Annual ICT spend" value={totals.annual_spend_usd ?? "$2.0B+"} />
-        <KPI label="Entities" value={meta.entities_participating ?? 28} color="#27AE60" />
+        <KPI label="Annual ICT spend" value={annualSpend} />
+        <KPI label="Entities" value={entityCount} color="#27AE60" />
         <KPI
           label="Spend coverage"
           value={`${meta.expenditure_coverage_pct ?? 97}%`}
@@ -174,69 +211,80 @@ export default function Un80Dashboard() {
       >
         <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: 18 }}>
           <h3 style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: "#B0BEC5" }}>
-            ICT spend — Action 61 priority mix
+            ICT spend baseline — Action 61 categories
           </h3>
           <ResponsiveContainer width="100%" height={200}>
-            <PieChart>
-              <Pie data={priorityMix} dataKey="value" cx="50%" cy="50%" outerRadius={70} innerRadius={40}>
-                {priorityMix.map((_, i) => (
-                  <Cell key={i} fill={i === 0 ? "#009CD5" : "#667788"} />
+            <BarChart data={ictBaseline}>
+              <XAxis
+                dataKey="name"
+                tick={{ fill: "#8899AA", fontSize: 10 }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis hide domain={[0, 1]} />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(_, __, entry) => [
+                  entry.payload.fullLabel,
+                  entry.payload.priority ? "Action 61 priority" : "Other",
+                ]}
+              />
+              <Bar dataKey="priority" radius={[6, 6, 0, 0]}>
+                {ictBaseline.map((entry, i) => (
+                  <Cell key={i} fill={entry.priority ? "#009CD5" : "#667788"} />
                 ))}
-              </Pie>
-              <Tooltip
-                contentStyle={{
-                  background: "#1A2332",
-                  border: "none",
-                  borderRadius: 8,
-                  color: "#E0E8F0",
-                  fontSize: 12,
-                }}
-              />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: 18 }}>
-          <h3 style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: "#B0BEC5" }}>
-            TAP portfolio maturity
-          </h3>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={tapBars}>
-              <XAxis dataKey="name" tick={{ fill: "#8899AA", fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#667788", fontSize: 10 }} axisLine={false} tickLine={false} />
-              <Tooltip
-                contentStyle={{
-                  background: "#1A2332",
-                  border: "none",
-                  borderRadius: 8,
-                  color: "#E0E8F0",
-                  fontSize: 12,
-                }}
-              />
-              <Bar dataKey="maturity" fill="#27AE60" radius={[6, 6, 0, 0]} />
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: 18 }}>
           <h3 style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: "#B0BEC5" }}>
-            Entity expenditure coverage
+            TAP portfolio — maturity
+          </h3>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={tapBars}>
+              <XAxis
+                dataKey="name"
+                tick={{ fill: "#8899AA", fontSize: 10 }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fill: "#667788", fontSize: 10 }}
+                axisLine={false}
+                tickLine={false}
+                domain={[0, 4]}
+              />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                formatter={(_, __, entry) => [entry.payload.maturityLabel, "Maturity"]}
+                labelFormatter={(_, payload) => payload?.[0]?.payload?.fullName ?? ""}
+              />
+              <Bar dataKey="maturityScore" fill="#27AE60" radius={[6, 6, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: 18 }}>
+          <h3 style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: "#B0BEC5" }}>
+            Entity coverage — expenditure reporting
           </h3>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
-              <Pie data={coverage} dataKey="value" cx="50%" cy="50%" outerRadius={70}>
+              <Pie
+                data={entityCoverage}
+                dataKey="value"
+                cx="50%"
+                cy="50%"
+                outerRadius={70}
+                innerRadius={40}
+                label={({ name, value }) => `${name} ${value}%`}
+              >
                 <Cell fill="#27AE60" />
                 <Cell fill="#1A2A3A" />
               </Pie>
-              <Tooltip
-                contentStyle={{
-                  background: "#1A2332",
-                  border: "none",
-                  borderRadius: 8,
-                  color: "#E0E8F0",
-                  fontSize: 12,
-                }}
-              />
+              <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${v}%`, "Share"]} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -249,7 +297,7 @@ export default function Un80Dashboard() {
           </h3>
           {data.overlap.signals.map((signal) => (
             <div
-              key={signal.id ?? signal.title}
+              key={signal.id ?? signal.topic}
               style={{
                 padding: "10px 0",
                 borderBottom: "1px solid #1A2A3A",
@@ -257,7 +305,9 @@ export default function Un80Dashboard() {
                 color: "#B0BEC5",
               }}
             >
-              <strong style={{ color: "#009CD5" }}>{signal.title}</strong>
+              <strong style={{ color: "#009CD5" }}>
+                {signal.topic?.replace(/_/g, " ") ?? signal.id}
+              </strong>
               {signal.summary && (
                 <div style={{ marginTop: 4, color: "#8899AA" }}>{signal.summary}</div>
               )}

@@ -16,6 +16,7 @@ const baseline = JSON.parse(
 const tap = yaml.parse(readFileSync(join(dataDir, "tap-use-cases.yaml"), "utf8"));
 const tracker = yaml.parse(readFileSync(join(dataDir, "action-tracker.yaml"), "utf8"));
 const overlap = yaml.parse(readFileSync(join(dataDir, "overlap-signals.yaml"), "utf8"));
+const entities = yaml.parse(readFileSync(join(dataDir, "entities.yaml"), "utf8"));
 
 let socialSignalCount = 0;
 let monitorMeta = {};
@@ -46,6 +47,7 @@ const dashboardData = {
   tap,
   tracker,
   overlap,
+  entities,
   overlap_signal_count: overlap.signals?.length ?? 0,
   social_signal_count: socialSignalCount,
   monitor: monitorMeta,

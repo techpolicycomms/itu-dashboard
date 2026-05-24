@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-24T10:56:16.744Z",
+  "generated_at": "2026-05-24T16:23:18.688Z",
   "disclaimer": "DRAFT — public secondary data only; not agreed UN position",
   "baseline": {
     "meta": {
@@ -194,6 +194,35 @@
         "confidence": "medium"
       }
     ]
+  },
+  "entities": {
+    "meta": {
+      "count": 28,
+      "expenditure_coverage_pct": 97,
+      "note": "Entity names are illustrative placeholders; replace with official roster when approved for repo"
+    },
+    "entities": [
+      {
+        "id": "entity-001",
+        "shared_services_in_use": 1,
+        "open_to_expansion": true
+      },
+      {
+        "id": "entity-002",
+        "shared_services_in_use": 2,
+        "open_to_expansion": true
+      }
+    ],
+    "consolidation_targets": [
+      "cloud",
+      "network",
+      "office_software",
+      "systems"
+    ],
+    "icc": {
+      "role": "inter-organization facility; lessons and engagement for consolidation proposal",
+      "reference": "https://www.unicc.org/"
+    }
   },
   "overlap_signal_count": 3,
   "social_signal_count": 16,
