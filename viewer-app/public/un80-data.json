@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-05-24T10:56:16.744Z",
+  "disclaimer": "DRAFT — public secondary data only; not agreed UN position",
+  "baseline": {
+    "meta": {
+      "source": "UN80 WP15 pre-briefing (Action 61 baseline assessment)",
+      "as_of": "2026-04-01",
+      "entities_participating": 28,
+      "expenditure_coverage_pct": 97,
+      "disclaimer": "Working document — not agreed UN position"
+    },
+    "totals": {
+      "annual_ict_spend_usd_min": 2000000000,
+      "currency": "USD",
+      "note": "Includes external contracts, licenses, hardware, and in-house functions"
+    },
+    "categories": [
+      {
+        "id": "cloud",
+        "label": "Basic cloud services",
+        "action_61_priority": true
+      },
+      {
+        "id": "network",
+        "label": "Network infrastructure",
+        "action_61_priority": true
+      },
+      {
+        "id": "office_software",
+        "label": "Office software and systems",
+        "action_61_priority": true
+      },
+      {
+        "id": "connectivity",
+        "label": "Connectivity products and support",
+        "action_61_priority": false
+      },
+      {
+        "id": "in_house",
+        "label": "In-house ICT functions",
+        "action_61_priority": false
+      }
+    ],
+    "findings": {
+      "overlap_in_core_services": true,
+      "interoperability_challenges": true,
+      "shared_service_adoption": "Most entities use at least one shared service; openness to expand in selected areas"
+    }
+  },
+  "tap": {
+    "meta": {
+      "source": "UN80 WP15 pre-briefing",
+      "as_of": "2026-04-01",
+      "disclaimer": "Working document — not agreed UN position"
+    },
+    "survey": {
+      "contributors": 200,
+      "scope": "country-level leaders and functional experts",
+      "purpose": "identify prioritized pipeline of high-impact use cases"
+    },
+    "portfolio": [
+      {
+        "id": "digital-id",
+        "name": "Digital ID solutions",
+        "status": "endorsed",
+        "maturity": "advanced_concept",
+        "ownership": "clear",
+        "un80_links": [],
+        "strategic_support": true
+      },
+      {
+        "id": "expertise-on-demand",
+        "name": "Digital platforms for access to expertise on demand",
+        "status": "endorsed",
+        "maturity": "advanced_concept",
+        "ownership": "clear",
+        "un80_links": [],
+        "strategic_support": true
+      },
+      {
+        "id": "modern-conferencing",
+        "name": "Expanded toolkits for modern conferencing",
+        "status": "endorsed",
+        "maturity": "advanced_concept",
+        "ownership": "clear",
+        "un80_links": [],
+        "strategic_support": true
+      }
+    ],
+    "platform_concept": {
+      "name": "Technology Accelerator Platform (TAP)",
+      "purpose": "continuous UN system innovation via demand identification, portfolio shaping, implementation support",
+      "mechanisms": [
+        "pooled_capacity",
+        "proposal_cycles",
+        "joint_visibility"
+      ]
+    }
+  },
+  "tracker": {
+    "meta": {
+      "work_package": 15,
+      "updated": "2026-05-23",
+      "disclaimer": "Working document — not agreed UN position"
+    },
+    "actions": [
+      {
+        "id": "action-61",
+        "title": "Consolidate fragmented ICT landscape",
+        "phases": [
+          {
+            "id": "baseline",
+            "name": "ICT baseline assessment",
+            "status": "complete",
+            "notes": "28 entities, 97% expenditure coverage, >$2B confirmed"
+          },
+          {
+            "id": "proposal",
+            "name": "Consolidation proposal",
+            "status": "in_progress",
+            "notes": "Cloud, network, office software, systems; ICC engagement"
+          },
+          {
+            "id": "implementation",
+            "name": "Implementation plan",
+            "status": "pending",
+            "gate": "CEB and UN80 Steering Committee direction on proposal"
+          }
+        ]
+      },
+      {
+        "id": "action-62",
+        "title": "TAP baseline and proposal to CEB",
+        "phases": [
+          {
+            "id": "survey",
+            "name": "Systemwide innovation survey",
+            "status": "complete",
+            "notes": "200+ contributors; prioritized use case pipeline"
+          },
+          {
+            "id": "portfolio",
+            "name": "Initial endorsed portfolio",
+            "status": "complete",
+            "notes": "Digital ID, expertise on demand, modern conferencing"
+          },
+          {
+            "id": "platform-concept",
+            "name": "Long-term TAP concept",
+            "status": "in_progress",
+            "notes": "Sustainable mechanism for continuous innovation"
+          }
+        ]
+      }
+    ],
+    "expected_improvements": [
+      "Reduced duplication in ICT services",
+      "Improved interoperability across the UN system",
+      "Accelerated operational modernization via TAP"
+    ]
+  },
+  "overlap": {
+    "meta": {
+      "last_updated": "2026-05-23",
+      "disclaimer": "Working document — public secondary evidence only"
+    },
+    "signals": [
+      {
+        "id": "sig-2026-05-22-001",
+        "topic": "parallel_cloud_and_workplace_contracts",
+        "summary": "ICC shared service catalog coexists with entity-level ICT spend >$2B, indicating practical consolidation opportunity where shared providers can scale common cloud and workplace services (Action 61).",
+        "evidence_sources": [
+          "data/ict-spend-baseline.json",
+          "data/secondary-sources/2026-05-22-scan.yaml"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "id": "sig-2026-05-23-002",
+        "topic": "uniqcloud_shared_private_cloud_maturity",
+        "summary": "UNICC UNIQCloud (2025) provides OpenStack private cloud from UN data centres with Management Committee pricing — demonstrates actionable consolidation path for sensitive workloads alongside public/hybrid cloud strategies (Action 61).",
+        "evidence_sources": [
+          "data/secondary-sources/2026-05-23-first-iteration-scan.yaml"
+        ],
+        "confidence": "high"
+      },
+      {
+        "id": "sig-2026-05-23-003",
+        "topic": "odet_system_digital_focal_point",
+        "summary": "ODET (Jan 2025) centralizes UN system digital coordination (AI, DPI, open source) — governance layer that consolidation (61) and TAP (62) must align with to avoid parallel digital steering structures.",
+        "evidence_sources": [
+          "data/secondary-sources/2026-05-23-first-iteration-scan.yaml"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "overlap_signal_count": 3,
+  "social_signal_count": 16,
+  "monitor": {
+    "agencies_registered": 27,
+    "system_feeds": 2
+  },
+  "portfolio_count": 3,
+  "upstream": "https://techpolicycomms.github.io/un80-wp15-research/"
+}
