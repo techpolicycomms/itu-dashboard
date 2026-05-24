@@ -4,7 +4,7 @@
 |-------|-------|
 | **agent_id** | fb191f6f-80b6-47ed-b4f0-cd0a69213506 |
 | **branch** | `cursor/bootstrap-itu-dashboard-055f` |
-| **PR** | (see PR body after push) |
+| **PR** | https://github.com/techpolicycomms/itu-dashboard/pull/2 |
 
 ## Done
 
